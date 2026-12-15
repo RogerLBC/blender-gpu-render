@@ -17,7 +17,8 @@ A RunPod Serverless endpoint that renders Blender 5.3 files with Cycles and retu
 
 | Field | What it does |
 | --- | --- |
-| `blend_url` | Link to a .blend file, or a .zip with one .blend and its textures |
+| `blend_url` | Link to a .blend file, or a .zip with the .blend and its textures |
+| `blend_file` | Which .blend in the zip to render, if there are several. Default: the one nearest the top folder |
 | `blend_base64` | The file itself, for small files. Use instead of `blend_url` |
 | `demo` | `true` renders Blender's default cube, to check that everything works |
 | `start`, `end` | Frames to render. Default: the range saved in the file |

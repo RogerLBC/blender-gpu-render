@@ -57,10 +57,25 @@ def fetch(job, folder):
             raise Problem("The zip file unpacks to too much data.")
         z.extractall(scene)
     raw.unlink()
-    blends = [p for p in scene.rglob("*.blend") if "__MACOSX" not in p.parts]
-    if len(blends) != 1:
-        raise Problem(f"The zip must hold exactly one .blend file. It has {len(blends)}.")
-    return blends[0]
+    return pick(scene, job.get("blend_file"))
+
+
+def pick(scene, wanted):
+    """Choose which .blend in an unpacked zip to render. Projects often hold linked .blend files."""
+    blends = sorted(p for p in scene.rglob("*.blend") if "__MACOSX" not in p.parts)
+    names = [p.relative_to(scene).as_posix() for p in blends]
+    if not blends:
+        raise Problem("The zip has no .blend file in it.")
+    if wanted:
+        match = [p for p, n in zip(blends, names) if n == wanted or p.name == wanted]
+        if len(match) != 1:
+            raise Problem(f"'blend_file' must name one of: {', '.join(names[:20])}")
+        return match[0]
+    top = min(len(p.parts) for p in blends)
+    main = [p for p in blends if len(p.parts) == top]
+    if len(main) != 1:
+        raise Problem(f"The zip has more than one .blend file. Set 'blend_file' to one of: {', '.join(names[:20])}")
+    return main[0]
 
 
 def command(blend, args):
