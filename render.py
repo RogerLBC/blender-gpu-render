@@ -11,7 +11,7 @@ if job["mode"] == "info":
                 engine=r.engine, samples=scene.cycles.samples, camera=bool(scene.camera),
                 missing=[i.name for i in bpy.data.images
                          if i.source == "FILE" and not i.packed_file
-                         and not os.path.exists(bpy.path.abspath(i.filepath))][:20])
+                         and not os.path.exists(bpy.path.abspath(i.filepath, library=i.library))][:20])
     print("INFO " + json.dumps(info), flush=True)
     sys.exit(0)
 
