@@ -1,0 +1,7 @@
+{
+  "tests": [
+    {"name": "demo_image", "input": {"demo": true, "start": 1, "end": 1, "samples": 16, "percent": 25}, "timeout": 300000},
+    {"name": "demo_video", "input": {"demo": true, "start": 1, "end": 8, "samples": 16, "percent": 25}, "timeout": 300000}
+  ],
+  "config": {"gpuTypeId": "NVIDIA GeForce RTX 4090", "gpuCount": 1}
+}

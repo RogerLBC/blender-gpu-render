@@ -1,0 +1,18 @@
+{
+  "title": "Blender GPU Render",
+  "description": "Render Blender files with Cycles on a GPU. Send a link to a .blend or .zip and get back a video, image or PNG frames.",
+  "type": "serverless",
+  "category": "video",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 40,
+    "gpuCount": 1,
+    "gpuIds": "ADA_24,AMPERE_24,ADA_32_PRO,AMPERE_48,ADA_48_PRO",
+    "env": [
+      {"key": "BUCKET_ENDPOINT_URL", "input": {"name": "Bucket URL", "type": "string", "description": "S3-compatible bucket address for large results. Leave empty to get small results in the reply.", "default": "", "advanced": true}},
+      {"key": "BUCKET_ACCESS_KEY_ID", "input": {"name": "Bucket access key ID", "type": "string", "description": "Needed only with a bucket.", "default": "", "advanced": true}},
+      {"key": "BUCKET_SECRET_ACCESS_KEY", "input": {"name": "Bucket secret key", "type": "string", "description": "Needed only with a bucket.", "default": "", "advanced": true}},
+      {"key": "MAX_INPUT_MB", "input": {"name": "Largest input file (MB)", "type": "number", "description": "Bigger files are refused.", "min": 1, "max": 20000, "default": 4096, "advanced": true}}
+    ]
+  }
+}
